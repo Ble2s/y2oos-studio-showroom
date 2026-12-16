@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Y2OOS Studio - 3D Multi-Car Virtual Showroom</title>
+  <link rel="stylesheet" href="./style.css?v=74" />
+
+  <!-- 导入映射：支持浏览器原生标准 ES Module 语法导入 Three.js 与官方扩展组件 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Three.js 全屏渲染画布挂载容器 -->
+  <div id="webgl-container"></div>
+
+  <!-- HUD 界面层（鼠标事件穿透） -->
+  <div id="hud-overlay" class="hud-overlay">
+    <!-- 顶部布局：左上角标题 + 顶部浮动车型选择栏（实现 UI 分层，彻底防挤压） -->
+    <header class="hud-header-bar">
+      <div class="hud-header">
+        <h1 class="hud-title">Y2OOS STUDIO</h1>
+      </div>
+
+      <!-- 顶部分离式车型切换器 (CAR SELECTOR) -->
+      <div id="car-selector-dock" class="car-selector-dock">
+        <button class="dock-btn car-btn active" data-car="vision-gt" title="Xiaomi Vision GT">GT</button>
+        <button class="dock-btn car-btn" data-car="hyper-suv" title="Xiaomi Hyper SUV">SUV</button>
+        <button class="dock-btn car-btn" data-car="su7-ultra" title="Xiaomi SU7 Ultra">ULTRA</button>
+        <button class="dock-btn car-btn" data-car="bugatti" title="Bugatti Hypercar">BUGATTI</button>
+        <button class="dock-btn car-btn" data-car="ferrari" title="Ferrari Hypercar">FERRARI</button>
+      </div>
+    </header>
+
+    <!-- 底部主操作栏：专注机位、车漆、两档灯光与纯净模式 -->
+    <div id="hud-dock" class="hud-dock">
+      <!-- 组 1：机位预设 (CAM) - 相机取景框 -->
+      <div class="dock-group">
+        <span class="dock-label" aria-label="Camera">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="3"/></svg>
+        </span>
+        <button class="dock-btn active" data-preset="1" title="Overview (1)">1</button>
+        <button class="dock-btn" data-preset="2" title="Front 3/4 (2)">2</button>
+        <button class="dock-btn" data-preset="3" title="Side Profile (3)">3</button>
+        <button class="dock-btn" data-preset="4" title="Rear View (4)">4</button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <!-- 组 2：车漆主题 (PAINT) - 通用方案标识 ORIG / P-1 / P-2 / P-3 -->
+      <div class="dock-group">
+        <span class="dock-label" aria-label="Paint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+        </span>
+        <button class="dock-btn theme-btn active" data-theme="original" title="Original Factory Paint">ORIG</button>
+        <button class="dock-btn theme-btn" data-theme="p1" title="Paint Scheme 1">P-1</button>
+        <button class="dock-btn theme-btn" data-theme="p2" title="Paint Scheme 2">P-2</button>
+        <button class="dock-btn theme-btn" data-theme="p3" title="Paint Scheme 3">P-3</button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <!-- 组 3：精简两档车灯模式 (LIGHTS) - ON (纯白高亮) / DIM (弱光) -->
+      <div class="dock-group">
+        <span class="dock-label" aria-label="Lights">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </span>
+        <button class="dock-btn light-btn active" data-light="on" title="Pure White Lighting ON">ON</button>
+        <button class="dock-btn light-btn" data-light="dim" title="Dim Stealth">DIM</button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <!-- 组 4：纯净模式切换 (HIDE HUD) -> 单字符精致 H 键帽按钮 -->
+      <div class="dock-group">
+        <button id="toggle-hud-btn" class="dock-btn action-btn h-keycap-btn" title="Toggle HUD Pure Mode (Shortcut H)">H</button>
+      </div>
+    </div>
+
+    <!-- 灵动岛收缩形态：当隐藏菜单栏时展现的精致微型恢复胶囊 -->
+    <button id="hud-restore-pill" class="hud-restore-pill" title="Show Controls (Shortcut: H)" aria-label="Show Controls">
+      <span class="restore-pill-dot"></span>
+      <span class="restore-pill-text">MENU [H]</span>
+    </button>
+
+    <footer class="hud-footer">
+      <div class="hud-status">
+        <span class="status-dot"></span>
+        <span class="status-text">PBR STUDIO</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 主逻辑入口模块 -->
+  <script type="module" src="./src/main.js?v=74"></script>
+</body>
+</html>

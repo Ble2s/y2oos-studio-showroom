@@ -1,0 +1,12 @@
+# System files
+.DS_Store
+Thumbs.db
+.env
+.idea/
+.vscode/
+
+# Logs & temp
+*.log
+node_modules/
+dist/
+build/
