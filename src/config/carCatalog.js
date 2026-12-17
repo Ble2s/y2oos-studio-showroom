@@ -18,35 +18,34 @@ export const carCatalog = {
       p3: { name: 'Scheme 3', color: new THREE.Color(0xe2e6ec), metalness: 0.90, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }
     }
   },
-  'hyper-suv': {
-    name: 'Xiaomi Hyper SUV',
-    path: './assets/hyper_suv.glb',
-    scaleMultiplier: 4.6,
+  'lamborghini': {
+    name: 'Lamborghini',
+    path: './assets/Lamborghini.glb',
+    scaleMultiplier: 4.5,
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
-    lightKeywords: ['strip', 'led', 'emissive_strip', 'light_strip', 'tail_strip', 'glow', 'neon', 'laser'],
+    lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
     customThemes: {
-      original: { name: 'Cyber Green', color: new THREE.Color(0x163830), metalness: 0.88, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.4 },
-      p1: { name: 'Vibrant Orange', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p2: { name: 'Sports Red', color: new THREE.Color(0xd90429), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 },
-      p3: { name: 'Electric Blue', color: new THREE.Color(0x0077b6), metalness: 0.90, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.6 }
+      original: { name: 'Giallo Orion', color: new THREE.Color(0xffb703), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
+      p1: { name: 'Arancio Borealis', color: new THREE.Color(0xff6600), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      p2: { name: 'Nero Noctis', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      p3: { name: 'Rosso Mars', color: new THREE.Color(0xd90429), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
     }
   },
-  'su7-ultra': {
-    name: 'Xiaomi SU7 Ultra',
-    path: './assets/su7_ultra.glb',
-    scaleMultiplier: 4.6,
+  'audi-r8': {
+    name: 'Audi R8',
+    path: './assets/R8.glb',
+    scaleMultiplier: 4.5,
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
-    lightKeywords: ['strip', 'led', 'emissive_strip', 'light_strip', 'tail_strip', 'glow', 'neon', 'laser'],
+    lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
     customThemes: {
-      original: { name: 'Ceramic Blue', color: new THREE.Color(0x1a3a5c), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Sports Red', color: new THREE.Color(0xd90429), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 },
-      p2: { name: 'Electric Blue', color: new THREE.Color(0x0077b6), metalness: 0.90, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p3: { name: 'Vibrant Orange', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.6 }
+      original: { name: 'Daytona Grey', color: new THREE.Color(0x334155), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
+      p1: { name: 'Dynamic Red', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      p2: { name: 'Ibis White', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
+      p3: { name: 'Vibrant Yellow', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
-  }
-,
+  },
   'bugatti': {
     name: 'Bugatti Hypercar',
     path: './assets/bugatti_.glb',
@@ -60,8 +59,7 @@ export const carCatalog = {
       p2: { name: 'Carbon Apex', color: new THREE.Color(0x1e293b), metalness: 0.90, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.8 },
       p3: { name: 'Vibrant Orange', color: new THREE.Color(0xff6600), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
-  }
-,
+  },
   'ferrari': {
     name: 'Ferrari Hypercar',
     path: './assets/ferrari_.glb',

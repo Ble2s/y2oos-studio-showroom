@@ -28,7 +28,7 @@ window.Y2OOSWallpaper = {
   // 一键回正至总览视角
   goHome: () => { ... },
   
-  // 切换车型：'vision-gt' | 'hyper-suv' | 'su7-ultra'
+  // 切换车型：'vision-gt' | 'lamborghini' | 'audi-r8' | 'bugatti' | 'ferrari'
   setCar: (carId) => { ... },
   
   // 切换相机机位：1 (Overview), 2 (Front 3/4), 3 (Side), 4 (Rear)

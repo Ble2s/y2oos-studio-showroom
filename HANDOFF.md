@@ -1,61 +1,48 @@
-# HANDOFF.md - 项目开发进度与交接上下文
+# HANDOFF.md — Y2OOS Studio 开发进度与交接上下文
 
-> 本文档用于记录 3D Xiaomi Vision GT / Hyper SUV / SU7 Ultra 动态壁纸项目的开发进度与核心架构上下文，方便您随时重新打开项目时快速恢复状态。
-
----
-
-## 一、 项目目标与核心约束
-
-1. **核心目标**：
-   - 构建一款基于 **Three.js (ES Module)** 的高品质 3D 概念车动态壁纸，支持**浏览器本地预览**以及作为 **Lively Wallpaper** Windows 桌面动态壁纸运行。
-2. **核心视觉约束**：
-   - **背景风格**：保持现有纯白/浅灰无缝影棚背景（`#f2f4f8`）不变，采用无网格极简展厅风。
-   - **车体反射**：通过专供环境贴图的高对比度黑白条灯反射（PMREM），使车体在浅色背景下依然具备清晰犀利的立体腰线与金属高光。
-   - **灯光与运镜**：车头/车尾灯带具备强烈的自发光（Emission），底部 LIGHTS 按钮可多档调光；运镜状态机支持多机位切换、鼠标视差与丝滑的“有机多频呼吸感流动”。
+> 本文档记录了 Y2OOS Studio 3D 虚拟展厅与交互实验场的最新开发进度（截至 **Stage 74**），方便您随时恢复状态并随时准备进行公网发布。
 
 ---
 
-## 二、 当前开发进度快照（截至阶段 61 - SU7 Ultra 终极版）
-
-### 1. 多车型与资产扩展（Stage 41 ~ 56）
-- **三车档案库（`src/carModel.js`）**：
-  - 完整接入三款标杆车型：**Xiaomi Vision GT (`vision-gt`)**、**Xiaomi Hyper SUV (`hyper-suv`)**、**Xiaomi SU7 Ultra (`su7-ultra`)**。
-  - 集成官方 **`DRACOLoader`** 几何压缩解码器（CDN 1.5.7），完美支持高精度压缩的 `.glb` 资产高效加载。
-  - **深度显存回收（VRAM Deep Cleanup）**：每次切车或卸载旧模型时，递归遍历并安全释放几何体、各类 PBR 贴图纹理（`map`, `normalMap`, `roughnessMap`, `metalnessMap`, `aoMap`, `emissiveMap`, `clearcoatMap`, `envMap`）及材质资源，杜绝内存泄漏。
-
-### 2. 材质工厂与免伤防火墙（Stage 40 ~ 58）
-- **材质工厂（`src/materialFactory.js`）**：
-  - **双重检查隔离架构**：对**材质名称**与**网格名称**进行双重过滤，建立最高优先级防火墙。
-  - **绝对免伤白名单**：车牌（plate/number/licence）、Logo/徽标/商标（badge/emblem/logo/decal）、碳纤维复合材料（carbon/cf/weave/composite）、刹车卡钳与刹车盘（caliper/brake）、轮胎/橡胶（tire/tyre/rubber/wheel/rim）100% 独立保护，换车漆或调光时绝不被误染或覆盖。
-  - **大灯玻璃外罩晶莹通透渲染**：将 `Light_Glass` 等外层大灯玻璃罩（glass/cover/lens/outer/shield）与内部发光灯带严格区分，配置物理光线透射（`transmission = 0.90`）、双面渲染（`DoubleSide`）与 `renderOrder = 10` 渲染排序，外罩晶莹剔透，内部灯光透过外罩清晰可见且独立受 STD / BOOST / DIM 档位调控。
-
-### 3. 通用配色方案与独立色彩档案（Stage 47 ~ 60）
-- **Per-Car 独立车漆档案（`customThemes`）**：
-  - 三辆车各自拥有完全独立的 4 种车漆预设方案，胶囊栏统一采用通用款式标识（`ORIG`、`P-1`、`P-2`、`P-3`），摆脱了固定颜色名局限。
-  - **Vision GT**：极致镜面反射与超低粗糙度（科幻超跑质感）。
-  - **Hyper SUV**：标配赛博绿（Cyber Green）及专属高阶清漆（豪华旗舰质感）。
-  - **SU7 Ultra**：标配陶瓷蓝（Ceramic Blue）及竞技红/碳黑方案（性能怪兽质感）。
-
-### 4. 界面交互与 HOME 状态联动（Stage 42 ~ 55）
-- **iOS 灵动岛风格线性 SVG 图标**：
-  - 底部控制栏采用 Apple SF Symbols 风格线性内联 SVG 图标（`📷` 镜头、`🎨` 水滴、`💡` 太阳），最右侧为精致单字符 `H` 键帽按钮，极简克制、绝不折行。
-- **HOME 状态机与左上角标题快捷归位**：
-  - 引入 `viewState: 'home'`。点击左上角 `XIAOMI VISION GT STUDIO` 标题即可平滑运镜一键回正至基准视角（CAM 1: Overview），同时完全保留用户自由手动切换机位、车漆与灯光的自由度。
+## 一、 项目演进总结（从原型到 Y2OOS Studio）
+- **核心定位**：已成功将单一的动态壁纸原型演进为 **Y2OOS Studio** —— 一个中立、模块化、配置驱动、可持续扩展的线上 3D 多车超跑数字展厅与交互实验场。
+- **现阶段版本**：**Stage 74 (v74) - Production Ready**。
 
 ---
 
-## 三、 下一步明确动作（下次打开项目第一步）
+## 二、 核心功能与技术亮点（截至 Stage 74）
 
-下次打开项目时，建议按以下顺序进行验证：
+1. **五车超跑矩阵与配置驱动架构**：
+   - 完整支持 5 辆标杆超跑：**Xiaomi Vision GT**、**Lamborghini**、**Audi R8**、**Bugatti Hypercar**、**Ferrari Hypercar**。
+   - 所有车型元数据、路径、偏移量及专属车漆档案均通过 `src/config/carCatalog.js` 配置驱动注册，零代码修改即可扩展新车。
+2. **UI 交互分层（彻底根除车多拥挤）**：
+   - **顶部悬浮车型选择栏（`#car-selector-dock`）**：独立于主操作栏，支持手机/平板顺滑触控横向滚动。
+   - **底部主操作栏**：专注高频核心交互（机位 CAM、车漆 PAINT、两档灯光 LIGHTS、纯净模式 H），单行紧凑、永不折行堆叠。
+3. **车灯两档纯白光与无限往返切换（Stage 74 终极修复）**：
+   - 车灯发光网格统一升级为物理标准 **`MeshStandardMaterial`**，强制绑定纯白底色与高强度自发光（`emissive: 0xffffff`）。
+   - 完美实现 **`ON`（`emissiveIntensity = 4.0` 纯白高亮，联动 Unreal Bloom 泛光）** 与 **`DIM`（`0.0` 弱光暗态）** 之间的**无限次双向丝滑往返切换**。
+4. **相机状态机与后台节能**：
+   - 具备有限状态机（FSM）与有机呼吸微动，切车时自动平滑归位至总览态。
+   - 内置 `visibilitychange` 自动休眠（后台 0% GPU 占用）与时间差防跳变（`Math.min(delta, 0.1)`）。
 
-1. **启动本地预览服务**：
+---
+
+## 三、 归档规范文档一览
+- **`Y2OOS_MASTER_BLUEPRINT.md`**：项目核心总纲与战略蓝图。
+- **`Y2OOS_STUDIO_CHARTER.md`**：系统设计与分步执行计划。
+- **`docs/ASSET_ONBOARDING_GUIDE.md`**：3D 资产接入白皮书（Blender 瘦身、朝向、免伤/透光命名规范、Draco 压缩）。
+- **`docs/WALLPAPER_API.md`**：Wallpaper API 与宿主集成接口规范（含 `window.Y2OOSWallpaper` 统一命名与别名）。
+- **`docs/STATIC_DEPLOYMENT_GUIDE.md`**：公网静态部署指南（Vercel / Netlify / Lively Wallpaper）。
+
+---
+
+## 四、 明天待办事项（Next Steps for Tomorrow）
+明天恢复项目时，您可以直接执行以下步骤将 v74 正式推上公网：
+1. 进入展厅目录：`cd D:\wallpapers\y2oos-studio-showroom`
+2. 初始化并提交 Git：
    ```bash
-   cd D:\wallpapers\concept-car-wallpaper
-   python -m http.server 8080
+   git init
+   git add .
+   git commit -m "release: Y2OOS Studio v74 - Production Ready"
    ```
-2. **浏览器访问**：`http://localhost:8080?v=61`
-3. **验证核心特性**：
-   - **三车丝滑切换**：点击底部 `GT` / `SUV` / `ULTRA` 按钮，确认即时、无缝切换与着色器预编译（无卡顿）。
-   - **大灯外罩通透性**：切换到 `ULTRA` 或 `SUV`，确认 `Light_Glass` 大灯外罩呈现晶莹半透明玻璃质感，内部发光灯带清晰可见且可随 STD / BOOST / DIM 档位独立调光。
-   - **车牌与 Logo 免伤**：测试 `ORIG`、`P-1`、`P-2`、`P-3` 车漆切换，确认车身换色流畅，而车牌、车标与轮胎保持原样不被误伤。
-   - **标题快捷回正**：点击左上角工作室标题，确认相机平滑运镜回正至 CAM 1 总览态。
+3. 推送到 GitHub 并连接 Vercel 一键托管（详见对话中记录的详细步骤）。
