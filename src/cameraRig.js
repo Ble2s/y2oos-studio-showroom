@@ -39,10 +39,10 @@ export class CameraRig {
       },
       2: {
         name: 'Front 3/4',
-        radius: this.isPortrait ? 5.5 : 4.0,
+        radius: this.isPortrait ? 6.2 : 4.5,
         height: 1.05,
-        angleOffset: 0.75,
-        target: new THREE.Vector3(this.isPortrait ? 0.0 : 0.8, 0.36, 0.1),
+        angleOffset: 0.68,
+        target: new THREE.Vector3(this.isPortrait ? 0.0 : 0.8, 0.38, 0.0),
         orbitAmplitude: 0.05,
         freq1: 0.16,
         freq2: 0.34,
@@ -130,7 +130,7 @@ export class CameraRig {
         const p = this.presets[k];
         p.target.x = newX;
         if (k === '1') p.radius = this.isPortrait ? 8.8 : 6.5;
-        if (k === '2') p.radius = this.isPortrait ? 5.5 : 4.0;
+        if (k === '2') p.radius = this.isPortrait ? 6.2 : 4.5;
         if (k === '3') p.radius = this.isPortrait ? 6.8 : 5.2;
         if (k === '4') p.radius = this.isPortrait ? 6.5 : 4.8;
       }

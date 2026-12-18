@@ -44,6 +44,7 @@ class App {
     this._initRenderer();
     this._initStudioEnvironment();
     this._initCarModel('vision-gt');
+    this._updateCarInfoDrawer('vision-gt');
     this._initCameraRig();
     this._initHUDControls();
     this._initEvents();
@@ -112,6 +113,36 @@ class App {
     });
   }
 
+  _updateCarInfoDrawer(carId) {
+    const config = carCatalog[carId];
+    if (!config) return;
+
+    // 1. 更新底部状态显示: brand · model
+    const statusText = document.getElementById('car-status-text');
+    if (statusText) {
+      statusText.textContent = `${config.brand} · ${config.model}`.toUpperCase();
+    }
+
+    // 2. 更新右侧信息抽屉 (Info Drawer)
+    const brandEl = document.getElementById('drawer-brand');
+    const modelEl = document.getElementById('drawer-model');
+    const subtitleEl = document.getElementById('drawer-subtitle');
+    const hpEl = document.getElementById('spec-hp');
+    const speedEl = document.getElementById('spec-speed');
+    const accelEl = document.getElementById('spec-accel');
+    const engineEl = document.getElementById('spec-engine');
+    const descEl = document.getElementById('drawer-desc');
+
+    if (brandEl) brandEl.textContent = config.brand.toUpperCase();
+    if (modelEl) modelEl.textContent = config.model;
+    if (subtitleEl) subtitleEl.textContent = config.subtitle || '';
+    if (hpEl) hpEl.textContent = config.specs?.hp || '-';
+    if (speedEl) speedEl.textContent = config.specs?.topSpeed || '-';
+    if (accelEl) accelEl.textContent = config.specs?.accel || '-';
+    if (engineEl) engineEl.textContent = config.specs?.engine || '-';
+    if (descEl) descEl.textContent = config.description || '';
+  }
+
   switchCar(carId) {
     if (!carCatalog[carId]) return;
     if (this.currentState.car === carId && this.carGroup) return;
@@ -129,6 +160,7 @@ class App {
     }
 
     this.currentState.car = carId;
+    this._updateCarInfoDrawer(carId);
 
     // 2. 异步加载新车型
     this._initCarModel(carId);
@@ -225,6 +257,15 @@ class App {
     toggleHudBtn.addEventListener('click', toggleHud);
     if (restorePillBtn) {
       restorePillBtn.addEventListener('click', toggleHud);
+    }
+
+    const drawerToggleBtn = document.getElementById('drawer-toggle-btn');
+    const infoDrawer = document.getElementById('car-info-drawer');
+    if (drawerToggleBtn && infoDrawer) {
+      drawerToggleBtn.addEventListener('click', () => {
+        handleUserInteraction();
+        infoDrawer.classList.toggle('drawer-collapsed');
+      });
     }
 
     window.addEventListener('keydown', (e) => {

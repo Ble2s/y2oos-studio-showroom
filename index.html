@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Y2OOS Studio - 3D Multi-Car Virtual Showroom</title>
-  <link rel="stylesheet" href="./style.css?v=74" />
+  <link rel="stylesheet" href="./style.css?v=75" />
 
   <!-- 导入映射：支持浏览器原生标准 ES Module 语法导入 Three.js 与官方扩展组件 -->
   <script type="importmap">
@@ -30,15 +30,49 @@
 
       <!-- 顶部分离式车型切换器 (CAR SELECTOR) -->
       <div id="car-selector-dock" class="car-selector-dock">
-        <button class="dock-btn car-btn active" data-car="vision-gt" title="Xiaomi Vision GT">GT</button>
-        <button class="dock-btn car-btn" data-car="lamborghini" title="Lamborghini">LAMBO</button>
+        <button class="dock-btn car-btn active" data-car="vision-gt" title="Concept Vision GT">GT</button>
+        <button class="dock-btn car-btn" data-car="lamborghini" title="Lamborghini Revuelto">REVUELTO</button>
         <button class="dock-btn car-btn" data-car="audi-r8" title="Audi R8">R8</button>
-        <button class="dock-btn car-btn" data-car="bugatti" title="Bugatti Hypercar">BUGATTI</button>
-        <button class="dock-btn car-btn" data-car="ferrari" title="Ferrari Hypercar">FERRARI</button>
-        <button class="dock-btn car-btn" data-car="pagani" title="Pagani Utopia">PAGANI</button>
-        <button class="dock-btn car-btn" data-car="koenigsegg" title="Koenigsegg Jesko">JESKO</button>
+        <button class="dock-btn car-btn" data-car="bugatti" title="Bugatti Tourbillon">TOURBILLON</button>
+        <button class="dock-btn car-btn" data-car="ferrari" title="Ferrari Roma">ROMA</button>
+        <button class="dock-btn car-btn" data-car="pagani" title="Pagani Zonda">ZONDA</button>
+        <button class="dock-btn car-btn" data-car="koenigsegg" title="Koenigsegg Gemera">GEMERA</button>
       </div>
     </header>
+
+    <!-- 右侧沉浸式超跑档案与参数抽屉 (Info Drawer) -->
+    <aside id="car-info-drawer" class="car-info-drawer">
+      <div class="drawer-header">
+        <span id="drawer-brand" class="drawer-brand">CONCEPT</span>
+        <button id="drawer-toggle-btn" class="drawer-toggle-btn" title="Toggle Info Drawer">i</button>
+      </div>
+      <h2 id="drawer-model" class="drawer-model">Vision GT</h2>
+      <p id="drawer-subtitle" class="drawer-subtitle">Pure Electric Hyper-Concept</p>
+      
+      <div class="drawer-specs-grid">
+        <div class="spec-card">
+          <span class="spec-label">POWER</span>
+          <span id="spec-hp" class="spec-value">1,500 HP</span>
+        </div>
+        <div class="spec-card">
+          <span class="spec-label">TOP SPEED</span>
+          <span id="spec-speed" class="spec-value">350 km/h</span>
+        </div>
+        <div class="spec-card">
+          <span class="spec-label">0-100</span>
+          <span id="spec-accel" class="spec-value">1.9 s</span>
+        </div>
+      </div>
+
+      <div class="drawer-engine-row">
+        <span class="spec-label">POWERTRAIN</span>
+        <span id="spec-engine" class="drawer-engine-text">Quad Electric Motors</span>
+      </div>
+
+      <p id="drawer-desc" class="drawer-desc">
+        A futuristic vision of aerodynamic purity and extreme electric torque, combining active aero flaps with a driver-centric minimalist cockpit.
+      </p>
+    </aside>
 
     <!-- 底部主操作栏：专注机位、车漆、两档灯光与纯净模式 -->
     <div id="hud-dock" class="hud-dock">
@@ -94,12 +128,12 @@
     <footer class="hud-footer">
       <div class="hud-status">
         <span class="status-dot"></span>
-        <span class="status-text">PBR STUDIO</span>
+        <span id="car-status-text" class="status-text">CONCEPT · VISION GT</span>
       </div>
     </footer>
   </div>
 
   <!-- 主逻辑入口模块 -->
-  <script type="module" src="./src/main.js?v=74"></script>
+  <script type="module" src="./src/main.js?v=75"></script>
 </body>
 </html>

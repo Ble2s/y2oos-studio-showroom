@@ -496,3 +496,166 @@ html, body {
   color: #0070f3;
   box-shadow: 0 0 12px rgba(0, 112, 243, 0.2);
 }
+
+/* ---------------------------------------------------- */
+/* 右侧沉浸式超跑档案与参数抽屉 (Info Drawer) */
+/* ---------------------------------------------------- */
+.car-info-drawer {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  top: 90px;
+  width: 310px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+  padding: 20px;
+  pointer-events: auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.04);
+  z-index: 15;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.drawer-brand {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #0070f3;
+  text-transform: uppercase;
+}
+
+.drawer-toggle-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: rgba(26, 30, 40, 0.6);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.drawer-toggle-btn:hover {
+  background: rgba(0, 112, 243, 0.1);
+  color: #0070f3;
+  border-color: rgba(0, 112, 243, 0.3);
+}
+
+.drawer-model {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1a1e28;
+  margin-bottom: 4px;
+}
+
+.drawer-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(26, 30, 40, 0.6);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.drawer-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.spec-card {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.spec-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(26, 30, 40, 0.45);
+  margin-bottom: 3px;
+}
+
+.spec-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1e28;
+  letter-spacing: 0.02em;
+}
+
+.drawer-engine-row {
+  background: rgba(0, 112, 243, 0.04);
+  border: 1px solid rgba(0, 112, 243, 0.1);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.drawer-engine-text {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0070f3;
+  margin-top: 2px;
+}
+
+.drawer-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(26, 30, 40, 0.7);
+  letter-spacing: 0.01em;
+}
+
+/* 纯净模式下隐藏 Info Drawer */
+.hud-overlay.hidden-hud .car-info-drawer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px);
+}
+
+/* 抽屉折叠态 */
+.car-info-drawer.drawer-collapsed {
+  width: 52px;
+  height: 52px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 26px;
+}
+.car-info-drawer.drawer-collapsed .drawer-model,
+.car-info-drawer.drawer-collapsed .drawer-subtitle,
+.car-info-drawer.drawer-collapsed .drawer-specs-grid,
+.car-info-drawer.drawer-collapsed .drawer-engine-row,
+.car-info-drawer.drawer-collapsed .drawer-desc {
+  display: none;
+}
+.car-info-drawer.drawer-collapsed .drawer-header {
+  margin-bottom: 0;
+}
+.car-info-drawer.drawer-collapsed .drawer-brand {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .car-info-drawer {
+    display: none;
+  }
+}
+
