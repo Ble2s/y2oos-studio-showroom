@@ -20,6 +20,15 @@
   <!-- Three.js 全屏渲染画布挂载容器 -->
   <div id="webgl-container"></div>
 
+  <!-- 全屏拖拽放置遮罩 (Dropzone Overlay) -->
+  <div id="drag-drop-overlay" class="drag-drop-overlay">
+    <div class="dropzone-card">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <h3>Drop .glb Model to Inspect</h3>
+      <p>Supports glTF/glb files (&lt; 50 MB recommended)</p>
+    </div>
+  </div>
+
   <!-- HUD 界面层（鼠标事件穿透） -->
   <div id="hud-overlay" class="hud-overlay">
     <!-- 顶部布局：左上角标题 + 顶部浮动车型选择栏（实现 UI 分层，彻底防挤压） -->
@@ -49,29 +58,59 @@
       <h2 id="drawer-model" class="drawer-model">Vision GT</h2>
       <p id="drawer-subtitle" class="drawer-subtitle">Pure Electric Hyper-Concept</p>
       
-      <div class="drawer-specs-grid">
-        <div class="spec-card">
-          <span class="spec-label">POWER</span>
-          <span id="spec-hp" class="spec-value">1,500 HP</span>
+      <!-- Showroom Specs View -->
+      <div id="showroom-specs-container">
+        <div class="drawer-specs-grid">
+          <div class="spec-card">
+            <span class="spec-label">POWER</span>
+            <span id="spec-hp" class="spec-value">1,500 HP</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">TOP SPEED</span>
+            <span id="spec-speed" class="spec-value">350 km/h</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">0-100</span>
+            <span id="spec-accel" class="spec-value">1.9 s</span>
+          </div>
         </div>
-        <div class="spec-card">
-          <span class="spec-label">TOP SPEED</span>
-          <span id="spec-speed" class="spec-value">350 km/h</span>
+
+        <div class="drawer-engine-row">
+          <span class="spec-label">POWERTRAIN</span>
+          <span id="spec-engine" class="drawer-engine-text">Quad Electric Motors</span>
         </div>
-        <div class="spec-card">
-          <span class="spec-label">0-100</span>
-          <span id="spec-accel" class="spec-value">1.9 s</span>
-        </div>
+
+        <p id="drawer-desc" class="drawer-desc">
+          A futuristic vision of aerodynamic purity and extreme electric torque, combining active aero flaps with a driver-centric minimalist cockpit.
+        </p>
       </div>
 
-      <div class="drawer-engine-row">
-        <span class="spec-label">POWERTRAIN</span>
-        <span id="spec-engine" class="drawer-engine-text">Quad Electric Motors</span>
-      </div>
+      <!-- Inspection Mode Stats & Actions (Hidden by default) -->
+      <div id="inspection-specs-container" class="inspection-specs-container" style="display: none;">
+        <div class="drawer-specs-grid">
+          <div class="spec-card">
+            <span class="spec-label">FILE SIZE</span>
+            <span id="inspect-size" class="spec-value">0 MB</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">VERTICES</span>
+            <span id="inspect-verts" class="spec-value">0</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">TRIANGLES</span>
+            <span id="inspect-tris" class="spec-value">0</span>
+          </div>
+        </div>
 
-      <p id="drawer-desc" class="drawer-desc">
-        A futuristic vision of aerodynamic purity and extreme electric torque, combining active aero flaps with a driver-centric minimalist cockpit.
-      </p>
+        <div class="drawer-engine-row">
+          <span class="spec-label">INSPECTION STATUS</span>
+          <span class="drawer-engine-text" style="color: #38b000;">● Custom Local GLB Active</span>
+        </div>
+
+        <div class="inspection-actions">
+          <button id="return-showroom-btn" class="dock-btn action-btn return-btn" title="Return to Showroom">Return to Showroom</button>
+        </div>
+      </div>
     </aside>
 
     <!-- 底部主操作栏：专注机位、车漆、两档灯光与纯净模式 -->

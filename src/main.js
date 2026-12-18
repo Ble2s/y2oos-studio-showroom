@@ -7,6 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { CameraRig } from './cameraRig.js';
 import { loadCarModel, disposeCarModel, carCatalog } from './carModel.js';
+import { loadLocalCarModel, disposeLocalModel } from './localLoader.js';
 import { setupStudioEnvironment } from './studioEnvironment.js';
 
 class App {
@@ -27,6 +28,7 @@ class App {
     // 显存加载竞态控制 Token
     this.loadToken = 0;
     this.carGroup = null;
+    this.localCarGroup = null;
 
     // 当前状态记录（供 getState API 使用）
     this.currentState = {
@@ -47,6 +49,7 @@ class App {
     this._updateCarInfoDrawer('vision-gt');
     this._initCameraRig();
     this._initHUDControls();
+    this._initDragAndDropInspector();
     this._initEvents();
     this._initGlobalAPI();
 
@@ -149,6 +152,16 @@ class App {
 
     console.log(`[App] Switching car from "${this.currentState.car}" to "${carId}"...`);
 
+    // 如果当前有本地检视模型，先清除
+    if (this.localCarGroup) {
+      disposeLocalModel(this.localCarGroup);
+      this.localCarGroup = null;
+      const showroomSpecs = document.getElementById('showroom-specs-container');
+      const inspectSpecs = document.getElementById('inspection-specs-container');
+      if (showroomSpecs) showroomSpecs.style.display = 'block';
+      if (inspectSpecs) inspectSpecs.style.display = 'none';
+    }
+
     // 1. 深度显存回收旧车型
     if (this.carGroup) {
       if (typeof this.carGroup.disposeModel === 'function') {
@@ -164,6 +177,133 @@ class App {
 
     // 2. 异步加载新车型
     this._initCarModel(carId);
+  }
+
+  _initDragAndDropInspector() {
+    const overlay = document.getElementById('drag-drop-overlay');
+    let dragCounter = 0;
+
+    window.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragCounter++;
+      if (overlay) overlay.classList.add('active');
+    });
+
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragCounter--;
+      if (dragCounter <= 0 && overlay) {
+        overlay.classList.remove('active');
+      }
+    });
+
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+    });
+
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      if (overlay) overlay.classList.remove('active');
+
+      const files = e.dataTransfer.files;
+      if (!files || files.length === 0) return;
+
+      const file = files[0];
+      if (!file.name.toLowerCase().endsWith('.glb') && !file.name.toLowerCase().endsWith('.gltf')) {
+        alert('Please drop a valid .glb or .gltf 3D model file.');
+        return;
+      }
+
+      const sizeMb = file.size / (1024 * 1024);
+
+      if (sizeMb > 50) {
+        alert(`File size (${sizeMb.toFixed(1)} MB) exceeds the 50 MB safety limit. To prevent browser crash or OOM, please optimize and compress the model using Draco in Blender.`);
+        return;
+      }
+
+      if (sizeMb > 20) {
+        const proceed = confirm(`Large file detected (${sizeMb.toFixed(1)} MB). Loading may take a few seconds and consume high memory. Proceed with inspection?`);
+        if (!proceed) return;
+      }
+
+      this.loadLocalModel(file);
+    });
+  }
+
+  loadLocalModel(file) {
+    console.log(`[LocalInspector] Loading local file: ${file.name} (${(file.size / (1024*1024)).toFixed(2)} MB)`);
+
+    if (this.carGroup) {
+      if (typeof this.carGroup.disposeModel === 'function') {
+        this.carGroup.disposeModel();
+      } else {
+        disposeCarModel(this.carGroup);
+      }
+      this.carGroup = null;
+    }
+    if (this.localCarGroup) {
+      disposeLocalModel(this.localCarGroup);
+      this.localCarGroup = null;
+    }
+
+    this.localCarGroup = loadLocalCarModel(this.scene, this.renderer, this.camera, file, (status, data, group) => {
+      if (status === 'success') {
+        console.log('[LocalInspector] Local model loaded successfully:', data);
+        this._updateInspectionUI(data);
+      } else if (status === 'error') {
+        alert(`Failed to load 3D model: ${data.message || data}`);
+        this.returnToShowroom();
+      }
+    });
+  }
+
+  _updateInspectionUI(stats) {
+    const showroomSpecs = document.getElementById('showroom-specs-container');
+    const inspectSpecs = document.getElementById('inspection-specs-container');
+    if (showroomSpecs) showroomSpecs.style.display = 'none';
+    if (inspectSpecs) inspectSpecs.style.display = 'block';
+
+    const brandEl = document.getElementById('drawer-brand');
+    const modelEl = document.getElementById('drawer-model');
+    const subtitleEl = document.getElementById('drawer-subtitle');
+    const sizeEl = document.getElementById('inspect-size');
+    const vertsEl = document.getElementById('inspect-verts');
+    const trisEl = document.getElementById('inspect-tris');
+    const statusText = document.getElementById('car-status-text');
+
+    if (brandEl) brandEl.textContent = 'LOCAL INSPECT';
+    if (modelEl) modelEl.textContent = stats.name;
+    if (subtitleEl) subtitleEl.textContent = 'Custom Drag-and-Drop GLB';
+    if (sizeEl) sizeEl.textContent = `${stats.sizeMb} MB`;
+    if (vertsEl) vertsEl.textContent = stats.vertices;
+    if (trisEl) trisEl.textContent = stats.triangles;
+    if (statusText) statusText.textContent = `INSPECT · ${stats.name}`.toUpperCase();
+
+    document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  returnToShowroom() {
+    console.log('[LocalInspector] Returning to showroom...');
+    if (this.localCarGroup) {
+      disposeLocalModel(this.localCarGroup);
+      this.localCarGroup = null;
+    }
+
+    const showroomSpecs = document.getElementById('showroom-specs-container');
+    const inspectSpecs = document.getElementById('inspection-specs-container');
+    if (showroomSpecs) showroomSpecs.style.display = 'block';
+    if (inspectSpecs) inspectSpecs.style.display = 'none';
+
+    this.currentState.car = 'vision-gt';
+    this._initCarModel('vision-gt');
+    this._updateCarInfoDrawer('vision-gt');
+
+    const gtBtn = document.querySelector('.car-btn[data-car="vision-gt"]');
+    if (gtBtn) {
+      document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('active'));
+      gtBtn.classList.add('active');
+    }
   }
 
   _initCameraRig() {
@@ -265,6 +405,14 @@ class App {
       drawerToggleBtn.addEventListener('click', () => {
         handleUserInteraction();
         infoDrawer.classList.toggle('drawer-collapsed');
+      });
+    }
+
+    const returnBtn = document.getElementById('return-showroom-btn');
+    if (returnBtn) {
+      returnBtn.addEventListener('click', () => {
+        handleUserInteraction();
+        this.returnToShowroom();
       });
     }
 
