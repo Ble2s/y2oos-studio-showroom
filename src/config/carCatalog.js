@@ -1,6 +1,6 @@
 /**
  * CarCatalog - Config-driven vehicle registry for Y2OOS Studio
- * Mapped with verified brand, model, and shortLabel for UI docking.
+ * All fields strictly in English. Stat values kept compact and single-line.
  */
 import * as THREE from 'three';
 
@@ -15,32 +15,32 @@ export const carCatalog = {
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive_strip', 'light_strip', 'tail_strip', 'glow', 'neon', 'laser'],
-    specs: { hp: '1,500 HP', topSpeed: '350 km/h', accel: '1.9 s', engine: 'Quad Electric Motors' },
-    description: 'A futuristic vision of aerodynamic purity and extreme electric torque, combining active aero flaps with a driver-centric minimalist cockpit.',
+    specs: { hp: '1,500 HP', topSpeed: '350 km/h', accel: '1.9 s', engine: 'Quad Electric Motors (Est.)' },
+    description: 'A futuristic vision of aerodynamic purity and extreme electric torque (concept estimation), combining active aero flaps with a minimalist cockpit.',
     customThemes: {
       original: { name: 'Original', color: new THREE.Color(0xd4d8df), metalness: 0.96, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Scheme 1', color: new THREE.Color(0x132742), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Scheme 2', color: new THREE.Color(0x423522), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Scheme 3', color: new THREE.Color(0xe2e6ec), metalness: 0.90, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x132742), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x423522), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xe2e6ec), metalness: 0.90, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }
     }
   },
   'lamborghini': {
     brand: 'Lamborghini',
-    model: 'Revuelto',
-    shortLabel: 'REVUELTO',
-    subtitle: 'V12 High Performance Electrified Vehicle',
+    model: 'Terzo Millennio',
+    shortLabel: 'TERZO',
+    subtitle: 'All-Electric Concept Hypercar',
     path: './assets/Lamborghini.glb',
     scaleMultiplier: 4.5,
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
-    specs: { hp: '1,015 HP', topSpeed: '350 km/h', accel: '2.5 s', engine: '6.5L V12 + Tri-Motor Hybrid' },
-    description: 'The revolutionary V12 plug-in hybrid HPEV supercar, pioneering a new era of Lamborghini design, aerospace carbon architecture, and thunderous performance.',
+    specs: { hp: 'Concept', topSpeed: '350+ km/h', accel: '< 2.5 s', engine: '4x In-Wheel Motors + Supercapacitors' },
+    description: 'A visionary all-electric concept hypercar developed with MIT, featuring innovative energy-storing carbon body panels and in-wheel electric motors.',
     customThemes: {
       original: { name: 'Giallo Orion', color: new THREE.Color(0xffb703), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Arancio Borealis', color: new THREE.Color(0xff6600), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nero Noctis', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Rosso Mars', color: new THREE.Color(0xd90429), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xff6600), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xd90429), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
     }
   },
   'audi-r8': {
@@ -53,13 +53,13 @@ export const carCatalog = {
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
-    specs: { hp: '620 HP', topSpeed: '331 km/h', accel: '3.1 s', engine: '5.2L FSI Naturally Aspirated V10' },
-    description: 'A masterpiece of everyday usability meets mid-engine race track pedigree, featuring iconic sideblades and legendary Quattro all-wheel traction.',
+    specs: { hp: '540-620 HP', topSpeed: '320 km/h', accel: '3.1 s', engine: '5.2L FSI Naturally Aspirated V10' },
+    description: 'A masterclass of mid-engine performance combining classic V10 heritage with everyday usability and iconic sideblade design.',
     customThemes: {
       original: { name: 'Daytona Grey', color: new THREE.Color(0x334155), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Dynamic Red', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Ibis White', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p3: { name: 'Vibrant Yellow', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'bugatti': {
@@ -72,13 +72,13 @@ export const carCatalog = {
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
-    specs: { hp: '1,800 HP', topSpeed: '445 km/h', accel: '2.0 s', engine: '8.3L V16 Naturally Aspirated + 3 Motors' },
-    description: 'The breathtaking successor to the Chiron, featuring an exquisite mechanical skeleton instrument cluster and an all-new naturally aspirated V16 hybrid powertrain.',
+    specs: { hp: '1,800 HP', topSpeed: '380 km/h', accel: '2.0 s', engine: '8.3L V16 Hybrid (445 km/h Speed Key)' },
+    description: 'The breathtaking successor to the Chiron, featuring an exquisite mechanical skeleton instrument cluster and a V16 hybrid powertrain capable of 445 km/h with Speed Key.',
     customThemes: {
       original: { name: 'Bugatti French Blue', color: new THREE.Color(0x2563eb), metalness: 0.96, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Midnight Carbon', color: new THREE.Color(0x0f172a), metalness: 0.94, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nocturne Black', color: new THREE.Color(0x111111), metalness: 0.90, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Vibrant Orange', color: new THREE.Color(0xff6600), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x0f172a), metalness: 0.94, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.90, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xff6600), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'ferrari': {
@@ -95,9 +95,9 @@ export const carCatalog = {
     description: 'A contemporary representation of carefree 1950s and 60s Rome lifestyle, embodying refined proportions, sophisticated elegance, and uncompromised performance.',
     customThemes: {
       original: { name: 'Rosso Corsa', color: new THREE.Color(0xd90429), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Giallo Modena', color: new THREE.Color(0xffb703), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nero Daytona', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Bianco Avus', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xffb703), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
     }
   },
   'pagani': {
@@ -111,12 +111,12 @@ export const carCatalog = {
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
     specs: { hp: '760 HP', topSpeed: '350 km/h', accel: '2.6 s', engine: '7.3L AMG Naturally Aspirated V12' },
-    description: 'An immortal carbon-fiber masterpiece created by Horacio Pagani, celebrated for its iconic quad central exhaust pipes and spine-tingling AMG V12 acoustic roar.',
+    description: 'An immortal carbon-fiber masterpiece (760 spec reference), celebrated for its iconic quad central exhaust pipes and spine-tingling AMG V12 acoustic roar.',
     customThemes: {
       original: { name: 'Titanium Carbon', color: new THREE.Color(0x2b2d42), metalness: 0.96, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Rosso Dubai', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Bianco Benny', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p3: { name: 'Gold Aero', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'koenigsegg': {
@@ -129,13 +129,13 @@ export const carCatalog = {
     defaultTheme: 'original',
     offset: new THREE.Vector3(0.8, 0, 0),
     lightKeywords: ['strip', 'led', 'emissive', 'glow', 'neon', 'laser', 'light', 'lamp'],
-    specs: { hp: '2,300 HP', topSpeed: '400 km/h', accel: '1.9 s', engine: '2.0L Tiny Friendly Giant V8 / 3-Cylinder + E-Motors' },
-    description: 'The revolutionary four-seater megacar combining family utility with mind-bending 2,300 horsepower output and innovative frictionless direct-drive technology.',
+    specs: { hp: '2,300 HP', topSpeed: '400 km/h', accel: '1.9 s', engine: '2.0L TFG / 5.0L HV8 + Direct Drive' },
+    description: 'The revolutionary four-seater megacar offering a choice of the Tiny Friendly Giant or the 2,300 HP Dark Matter V8 powertrain with innovative direct-drive technology.',
     customThemes: {
       original: { name: 'Ghost White', color: new THREE.Color(0xf8f9fa), metalness: 0.92, roughness: 0.09, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Carbon Raw', color: new THREE.Color(0x111111), metalness: 0.96, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Apple Green', color: new THREE.Color(0x38b000), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Sunburst Orange', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x111111), metalness: 0.96, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x38b000), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   }
 };
