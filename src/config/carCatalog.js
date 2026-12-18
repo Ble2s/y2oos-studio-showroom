@@ -19,9 +19,9 @@ export const carCatalog = {
     description: 'A futuristic vision of aerodynamic purity and extreme electric torque (concept estimation), combining active aero flaps with a minimalist cockpit.',
     customThemes: {
       original: { name: 'Original', color: new THREE.Color(0xd4d8df), metalness: 0.96, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Scheme 1', color: new THREE.Color(0x132742), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Scheme 2', color: new THREE.Color(0x423522), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Scheme 3', color: new THREE.Color(0xe2e6ec), metalness: 0.90, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x132742), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x423522), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xe2e6ec), metalness: 0.90, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 2.6 }
     }
   },
   'lamborghini': {
@@ -38,9 +38,9 @@ export const carCatalog = {
     description: 'A visionary all-electric concept hypercar developed with MIT, featuring innovative energy-storing carbon body panels and in-wheel electric motors.',
     customThemes: {
       original: { name: 'Giallo Orion', color: new THREE.Color(0xffb703), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Arancio Borealis', color: new THREE.Color(0xff6600), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nero Noctis', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Rosso Mars', color: new THREE.Color(0xd90429), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xff6600), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xd90429), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
     }
   },
   'audi-r8': {
@@ -57,9 +57,9 @@ export const carCatalog = {
     description: 'A masterclass of mid-engine performance combining classic V10 heritage with everyday usability and iconic sideblade design.',
     customThemes: {
       original: { name: 'Daytona Grey', color: new THREE.Color(0x334155), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Dynamic Red', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Ibis White', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p3: { name: 'Vibrant Yellow', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'bugatti': {
@@ -76,9 +76,9 @@ export const carCatalog = {
     description: 'The breathtaking successor to the Chiron, featuring an exquisite mechanical skeleton instrument cluster and a V16 hybrid powertrain capable of 445 km/h with Speed Key.',
     customThemes: {
       original: { name: 'Bugatti French Blue', color: new THREE.Color(0x2563eb), metalness: 0.96, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Midnight Carbon', color: new THREE.Color(0x0f172a), metalness: 0.94, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nocturne Black', color: new THREE.Color(0x111111), metalness: 0.90, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Vibrant Orange', color: new THREE.Color(0xff6600), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x0f172a), metalness: 0.94, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.90, roughness: 0.15, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xff6600), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'ferrari': {
@@ -95,9 +95,9 @@ export const carCatalog = {
     description: 'A contemporary representation of carefree 1950s and 60s Rome lifestyle, embodying refined proportions, sophisticated elegance, and uncompromised performance.',
     customThemes: {
       original: { name: 'Rosso Corsa', color: new THREE.Color(0xd90429), metalness: 0.95, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Giallo Modena', color: new THREE.Color(0xffb703), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Nero Daytona', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Bianco Avus', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xffb703), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x111111), metalness: 0.92, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 }
     }
   },
   'pagani': {
@@ -114,9 +114,9 @@ export const carCatalog = {
     description: 'An immortal carbon-fiber masterpiece (760 spec reference), celebrated for its iconic quad central exhaust pipes and spine-tingling AMG V12 acoustic roar.',
     customThemes: {
       original: { name: 'Titanium Carbon', color: new THREE.Color(0x2b2d42), metalness: 0.96, roughness: 0.08, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Rosso Dubai', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Bianco Benny', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
-      p3: { name: 'Gold Aero', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0xd90429), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0xf8f9fa), metalness: 0.90, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.6 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xffb703), metalness: 0.92, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   },
   'koenigsegg': {
@@ -133,9 +133,9 @@ export const carCatalog = {
     description: 'The revolutionary four-seater megacar offering a choice of the Tiny Friendly Giant or the 2,300 HP Dark Matter V8 powertrain with innovative direct-drive technology.',
     customThemes: {
       original: { name: 'Ghost White', color: new THREE.Color(0xf8f9fa), metalness: 0.92, roughness: 0.09, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p1: { name: 'Carbon Raw', color: new THREE.Color(0x111111), metalness: 0.96, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p2: { name: 'Apple Green', color: new THREE.Color(0x38b000), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
-      p3: { name: 'Sunburst Orange', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
+      a: { name: 'Scheme A', color: new THREE.Color(0x111111), metalness: 0.96, roughness: 0.12, clearcoat: 1.0, envMapIntensity: 2.8 },
+      b: { name: 'Scheme B', color: new THREE.Color(0x38b000), metalness: 0.94, roughness: 0.10, clearcoat: 1.0, envMapIntensity: 2.8 },
+      c: { name: 'Scheme C', color: new THREE.Color(0xff6600), metalness: 0.90, roughness: 0.11, clearcoat: 1.0, envMapIntensity: 2.7 }
     }
   }
 };
